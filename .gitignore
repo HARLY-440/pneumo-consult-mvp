@@ -1,0 +1,25 @@
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Next
+web/.next/
+web/out/
+
+# Env / secrets
+**/.env
+**/.env.local
+**/.env.*.local
+
+# Prisma / DB
+api/dev.db
+api/prisma/dev.db
+api/prisma/*.db
+api/prisma/*.db-journal
+api/prisma/migrations/**/migration_lock.toml
+
+# OS
+.DS_Store
+Thumbs.db

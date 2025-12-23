@@ -1,0 +1,36 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  // pas de url ici en Prisma 7 (dans prisma.config.ts)
+}
+
+model Consultation {
+  id            String   @id @default(cuid())
+  patientName   String
+  patientAge    Int
+  clinicalNotes String
+  diagnosis     String
+  prescription  String
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @default(now()) @updatedAt  // ✅ important
+
+  userId String
+  user   User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  role         String   @default("doctor")
+
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @default(now()) @updatedAt   // ✅ important
+
+  consultations Consultation[]
+}
